@@ -21,33 +21,42 @@ Set goals across every area of your life — mental, physical, social, academic 
 
 **Evolve** is a gamified todo list app built around one simple question: *What will you improve today?*
 
-It's not just a checklist. Every task you complete earns you XP. Fill the bar and you level up — with confetti. Track your progress daily and across the entire year. Get inspired by a new motivational quote every time you open the app. Organize your goals into life categories: Mental, Physical, Social, and Study.
+It's not just a checklist. Every task you complete earns you XP based on its difficulty. Fill the bar and you level up — with confetti. Track your daily progress, see your streak, view weekly and monthly growth reports, and get inspired by a new motivational quote every time you open the app.
 
 Evolve is a constant reminder that you need to upgrade yourself as a human being. Open it every day. Add tasks that matter. Complete them. Evolve.
 
 ## Features
 
+### Core
 - **Category-Based Tasks** — Organize goals into Mental, Physical, Social, and Study
-- **Daily Progress** — Visual progress bar tracking how much you've done today
-- **Yearly Overview** — See your entire year of growth at a glance, navigate between years
+- **Task Difficulty Levels** — Easy (+10 XP), Medium (+25 XP), Hard (+50 XP)
 - **Level-Up System** — Earn XP for every completed task; level up and trigger confetti
+- **Daily Progress** — Visual progress bar tracking how much you've done today
+- **Streak Tracking** — See how many consecutive days you've been active
+
+### Reports & Stats
+- **Weekly Report** — Tasks completed, XP earned, avg per day, best day, category breakdown
+- **Monthly Report** — Same stats for the entire month
+- **Yearly Overview** — See your entire year of growth at a glance
+- **Share Stats** — Share your level and task count with friends
+
+### Experience
 - **Confetti Celebrations** — Animated confetti bursts when you hit a new level
 - **Motivational Quotes** — A new quote on every splash screen and in-app quote card
-- **Status Badges** — Visual indicators showing your progress on each task
-- **Backup & Restore** — Export and import your data so you never lose progress
-- **Theme Toggle** — Switch between dark and light mode
 - **Sound Effects** — Satisfying audio for completions and achievements
-- **Empty State Messages** — "No tasks in this category" when a category is clean
+- **Backup & Restore** — Export and import your data so you never lose progress
 - **Offline** — Works completely offline, no internet needed
 
 ## How It Works
 
 1. **Open the app** — See today's motivational quote on the splash screen
-2. **Add a task** — Type what you want to improve, pick a category (Mental, Physical, Social, Study)
-3. **Complete it** — Tap the check circle to mark it done and earn XP
-4. **Level up** — Fill your XP bar and get hit with a confetti celebration
-5. **Track progress** — Check your daily progress bar and switch to year view to see the big picture
-6. **Come back tomorrow** — New quote, new day, new tasks. Keep evolving.
+2. **Pick a category** — Choose from Mental, Physical, Social, or Study
+3. **Set difficulty** — Tap E/M/H to set Easy, Medium, or Hard (more XP for harder tasks)
+4. **Add a task** — Type what you want to improve
+5. **Complete it** — Tap the check circle to mark it done and earn XP
+6. **Level up** — Fill your XP bar and get hit with a confetti celebration
+7. **Check reports** — Tap "Weekly Report" to see your growth stats
+8. **Come back tomorrow** — Keep your streak alive. New quote, new day, new tasks.
 
 ## Screenshots
 
@@ -61,13 +70,14 @@ Evolve is a constant reminder that you need to upgrade yourself as a human being
 
 ```
 com.evolve.todo/
-├── MainActivity.kt          # Main screen: todo list, categories, progress, quotes
+├── MainActivity.kt          # Main screen: todo list, categories, difficulty, progress, share
 ├── SplashActivity.kt        # Animated splash with daily quote and version
+├── TodoAdapter.kt           # RecyclerView adapter with difficulty badges and category tags
 ├── ConfettiView.kt          # Custom confetti animation on level-up
-├── DataManager.kt           # JSON persistence, daily/yearly stats, backup/restore
-├── QuoteManager.kt          # Daily motivational quotes engine
+├── DataManager.kt           # JSON persistence, streak, weekly/monthly reports, backup/restore
+├── QuoteManager.kt          # 35+ motivational quotes engine
 ├── SoundManager.kt          # Sound effects for interactions
-└── TodoItem.kt              # Data model for growth tasks
+└── TodoItem.kt              # Data model with difficulty, category, timestamps
 ```
 
 ### Tech Stack
@@ -76,19 +86,21 @@ com.evolve.todo/
 |-----------|-----------|
 | Language | Kotlin |
 | UI | View Binding + Material Design 3 |
-| Theme | Material 3 Dark Theme (with light toggle) |
+| Theme | Material 3 Dark Theme |
 | Animations | Custom Confetti View |
 | Data Storage | SharedPreferences + JSON |
+| Reports | Weekly & monthly stats engine |
 | Min SDK | API 24 (Android 7.0) |
 
 ### App Screens
 
 | Screen | Description |
 |--------|-------------|
-| Splash | Logo, daily quote, version info |
-| Main | Category filter, todo list, daily progress bar, year progress, quote card |
-| Celebration Dialog | Confetti animation, level-up message |
-| Year View | Navigate years, see yearly completion stats |
+| Splash | Logo, daily motivational quote, version info |
+| Main | Category filter chips, difficulty picker, todo list, progress bar, streak badge, quote card |
+| Difficulty Dialog | Select Easy/Medium/Hard with XP preview |
+| Celebration Dialog | Confetti animation, level-up message, share button |
+| Stats Dialog | Weekly or monthly report with category breakdown |
 
 ## Getting Started
 
@@ -144,8 +156,8 @@ evolve/
 │       │   ├── TodoAdapter.kt
 │       │   └── TodoItem.kt
 │       └── res/
-│           ├── layout/          # activity_main, activity_splash, dialog_celebration, item_todo
-│           ├── drawable/        # backgrounds, circles, progress bars
+│           ├── layout/          # 6 layouts: main, splash, todo item, celebration, difficulty, stats
+│           ├── drawable/        # backgrounds, circles, progress bars, chips, badges, icons
 │           ├── mipmap-xxxhdpi/  # app icons
 │           └── values/          # strings, colors, themes
 ├── assets/images/               # logo, logo_round
@@ -161,13 +173,14 @@ evolve/
 
 ## Roadmap
 
-- [ ] Streak tracking with daily reminders
-- [ ] Custom categories and tags
-- [ ] Weekly/monthly growth reports
-- [ ] Share your level and stats
+- [x] Streak tracking with daily reminders
+- [x] Weekly/monthly growth reports
+- [x] Share your level and stats
+- [x] Task difficulty levels (Easy/Medium/Hard)
 - [ ] Widget for quick task completion
 - [ ] Wear OS companion
-- [ ] Task difficulty levels
+- [ ] Custom tags and subtasks
+- [ ] Dark/Light theme toggle
 
 ## Contributing
 

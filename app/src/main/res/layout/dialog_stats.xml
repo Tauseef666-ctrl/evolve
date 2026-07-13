@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@drawable/bg_celebration_modal">
+
+    <TextView
+        android:id="@+id/statsTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/white"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="4dp"/>
+
+    <TextView
+        android:id="@+id/statsPeriod"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/progress_bg"
+        android:textSize="13sp"
+        android:layout_marginBottom="20dp"/>
+
+    <!-- Total Tasks -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginBottom="8dp">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="Tasks Completed" android:textColor="@color/white" android:textSize="14sp"/>
+        <TextView android:id="@+id/statsTotalTasks" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="@color/primary" android:textSize="14sp" android:textStyle="bold"/>
+    </LinearLayout>
+
+    <!-- Total XP -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginBottom="8dp">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="XP Earned" android:textColor="@color/white" android:textSize="14sp"/>
+        <TextView android:id="@+id/statsTotalXp" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="@color/celebration" android:textSize="14sp" android:textStyle="bold"/>
+    </LinearLayout>
+
+    <!-- Avg Per Day -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginBottom="8dp">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="Avg / Day" android:textColor="@color/white" android:textSize="14sp"/>
+        <TextView android:id="@+id/statsAvg" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="@color/primary" android:textSize="14sp" android:textStyle="bold"/>
+    </LinearLayout>
+
+    <!-- Best Day -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginBottom="16dp">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="Best Day" android:textColor="@color/white" android:textSize="14sp"/>
+        <TextView android:id="@+id/statsBestDay" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="@color/secondary" android:textSize="14sp" android:textStyle="bold"/>
+    </LinearLayout>
+
+    <!-- Category Breakdown Header -->
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Category Breakdown" android:textColor="@color/white" android:textSize="14sp"
+        android:textStyle="bold" android:layout_marginBottom="8dp"/>
+
+    <LinearLayout android:id="@+id/statsCategoryList"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:layout_marginBottom="20dp"/>
+
+    <Button
+        android:id="@+id/statsClose"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_gravity="center"
+        android:text="Got it"
+        android:textColor="@color/surface"
+        android:backgroundTint="@color/primary"/>
+
+</LinearLayout>

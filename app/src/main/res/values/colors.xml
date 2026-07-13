@@ -12,4 +12,15 @@
     <color name="celebration">#FFFFEAA7</color>
     <color name="progress_bg">#FF2D2D44</color>
     <color name="progress_fill">#FF4ECDC4</color>
+
+    <!-- Category Colors -->
+    <color name="category_mental">#FFBB86FC</color>
+    <color name="category_physical">#FF03DAC5</color>
+    <color name="category_social">#FFFFAB40</color>
+    <color name="category_study">#FF4ECDC4</color>
+
+    <!-- Difficulty Colors -->
+    <color name="diff_easy">#FF4CAF50</color>
+    <color name="diff_medium">#FFFFC107</color>
+    <color name="diff_hard">#FFFF5722</color>
 </resources>

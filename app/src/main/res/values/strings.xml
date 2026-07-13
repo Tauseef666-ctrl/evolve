@@ -1,9 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Evolve</string>
-    <string name="todo_hint">Type something to evolve…</string>
+    <string name="todo_hint">What will you improve today…</string>
     <string name="celebration_title">Level Up!</string>
     <string name="celebration_message">You just leveled up. Keep going!</string>
-    <string name="daily_progress">Daily Progress</string>
+    <string name="daily_progress">Today\'s Progress</string>
     <string name="year_progress">Year Progress</string>
+    <string name="streak_label">Day Streak</string>
+    <string name="share_stats">Share my Evolve stats: Level %1$d with %2$d tasks completed!</string>
+    <string name="weekly_report">Weekly Report</string>
+    <string name="monthly_report">Monthly Report</string>
+    <string name="select_difficulty">Select Difficulty</string>
+    <string name="harder_tasks">Harder tasks earn more XP</string>
+    <string name="easy_label">Easy</string>
+    <string name="medium_label">Medium</string>
+    <string name="hard_label">Hard</string>
+    <string name="easy_desc">Quick wins to build momentum</string>
+    <string name="medium_desc">Steady progress toward your goals</string>
+    <string name="hard_desc">Big challenges, big rewards</string>
+    <string name="tasks_completed">Tasks Completed</string>
+    <string name="xp_earned">XP Earned</string>
+    <string name="avg_per_day">Avg / Day</string>
+    <string name="best_day">Best Day</string>
+    <string name="category_breakdown">Category Breakdown</string>
+    <string name="no_tasks">No tasks yet. Start adding!</string>
+    <string name="empty_category">No tasks in this category.</string>
+    <string name="tasks_done_today">%1$d done today</string>
 </resources>

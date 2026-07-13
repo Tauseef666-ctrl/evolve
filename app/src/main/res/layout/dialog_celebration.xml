@@ -26,6 +26,15 @@
         android:layout_marginBottom="8dp"/>
 
     <TextView
+        android:id="@+id/celebrationLevel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/primary"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp"/>
+
+    <TextView
         android:id="@+id/celebrationMessage"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -35,12 +44,28 @@
         android:gravity="center"
         android:layout_marginBottom="24dp"/>
 
-    <Button
-        android:id="@+id/closeCelebration"
+    <LinearLayout
         android:layout_width="wrap_content"
-        android:layout_height="48dp"
-        android:text="Keep Going!"
-        android:textColor="@color/surface"
-        android:backgroundTint="@color/primary"/>
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/closeCelebration"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="Keep Going!"
+            android:textColor="@color/surface"
+            android:backgroundTint="@color/primary"
+            android:layout_marginEnd="12dp"/>
+
+        <Button
+            android:id="@+id/shareCelebration"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="Share"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/surface_variant"
+            style="@style/Widget.Material3.Button.OutlinedButton"/>
+    </LinearLayout>
 
 </LinearLayout>
