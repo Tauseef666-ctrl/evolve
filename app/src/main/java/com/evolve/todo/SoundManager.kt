@@ -3,10 +3,10 @@ package com.evolve.todo
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioFormat
-import android.media.AudioManager
 import android.media.AudioTrack
 import kotlin.math.sin
 
+@Suppress("DEPRECATION")
 class SoundManager(context: Context) {
 
     private var audioTrackSuccess: AudioTrack? = null
@@ -18,7 +18,7 @@ class SoundManager(context: Context) {
             audioTrackSuccess = generateTone(880.0, 150, 0.4f)
             audioTrackLevelUp = generateTone(1320.0, 300, 0.5f)
             audioTrackKeypress = generateTone(660.0, 80, 0.25f)
-        } catch (_: Exception) {
+        } catch (_: Throwable) {
         }
     }
 
@@ -33,42 +33,38 @@ class SoundManager(context: Context) {
             else 1f
             samples[i] = (sin(2.0 * Math.PI * freq * t) * Short.MAX_VALUE * volume * fade).toInt().toShort()
         }
-        val bufferSize = AudioTrack.getMinBufferSize(
-            sampleRate,
-            AudioFormat.CHANNEL_OUT_MONO,
-            AudioFormat.ENCODING_PCM_16BIT
+        val bufferSize = maxOf(
+            AudioTrack.getMinBufferSize(
+                sampleRate,
+                AudioFormat.CHANNEL_OUT_MONO,
+                AudioFormat.ENCODING_PCM_16BIT
+            ),
+            samples.size * 2
         )
-        val track = AudioTrack.Builder()
-            .setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                    .build()
-            )
-            .setAudioFormat(
-                AudioFormat.Builder()
-                    .setSampleRate(sampleRate)
-                    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
-                    .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                    .build()
-            )
-            .setBufferSizeInBytes(maxOf(bufferSize, samples.size * 2))
-            .setTransferMode(AudioTrack.MODE_STATIC)
+        val attrs = AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
             .build()
+        val format = AudioFormat.Builder()
+            .setSampleRate(sampleRate)
+            .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+            .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+            .build()
+        val track = AudioTrack(attrs, format, bufferSize, AudioTrack.MODE_STATIC, 0)
         track.write(samples, 0, samples.size)
         return track
     }
 
     fun playKeypress() {
-        try { audioTrackKeypress?.let { it.stop(); it.reloadStaticData(); it.play() } } catch (_: Exception) {}
+        try { audioTrackKeypress?.let { it.stop(); it.reloadStaticData(); it.play() } } catch (_: Throwable) {}
     }
 
     fun playSuccess() {
-        try { audioTrackSuccess?.let { it.stop(); it.reloadStaticData(); it.play() } } catch (_: Exception) {}
+        try { audioTrackSuccess?.let { it.stop(); it.reloadStaticData(); it.play() } } catch (_: Throwable) {}
     }
 
     fun playLevelUp() {
-        try { audioTrackLevelUp?.let { it.stop(); it.reloadStaticData(); it.play() } } catch (_: Exception) {}
+        try { audioTrackLevelUp?.let { it.stop(); it.reloadStaticData(); it.play() } } catch (_: Throwable) {}
     }
 
     fun release() {
@@ -76,6 +72,6 @@ class SoundManager(context: Context) {
             audioTrackSuccess?.release()
             audioTrackLevelUp?.release()
             audioTrackKeypress?.release()
-        } catch (_: Exception) {}
+        } catch (_: Throwable) {}
     }
 }
