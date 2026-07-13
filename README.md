@@ -4,10 +4,10 @@
 
 # Evolve
 
-### Your Daily Reminder to Level Up as a Human.
+### What will you improve today?
 
 A self-improvement todo app that gamifies personal growth.
-Set goals, complete tasks, earn XP, level up, and evolve into the best version of yourself — one day at a time.
+Set goals across every area of your life — mental, physical, social, academic — complete them, earn XP, level up, and watch yourself evolve.
 
 [![Android](https://img.shields.io/badge/Platform-Android-green?style=flat-square&logo=android)](https://developer.android.com)
 [![Kotlin](https://img.shields.io/badge/Language-Kotlin-purple?style=flat-square&logo=kotlin)](https://kotlinlang.org)
@@ -19,34 +19,35 @@ Set goals, complete tasks, earn XP, level up, and evolve into the best version o
 
 ## About
 
-**Evolve** is a gamified todo list app designed to push you toward constant self-improvement. It's not just a checklist — it's a system that reminds you daily that you need to upgrade yourself as a human being.
+**Evolve** is a gamified todo list app built around one simple question: *What will you improve today?*
 
-Add the tasks that matter to your growth — read more, exercise, learn a skill, meditate, drink water, anything that makes you better. Complete them, earn XP, watch your level rise, and get celebrated with confetti when you hit milestones. Over time, you'll see your progress tracked daily and across the entire year.
+It's not just a checklist. Every task you complete earns you XP. Fill the bar and you level up — with confetti. Track your progress daily and across the entire year. Get inspired by a new motivational quote every time you open the app. Organize your goals into life categories: Mental, Physical, Social, and Study.
 
-Evolve turns the boring act of making to-do lists into an addictive loop of self-improvement. Every task completed is a step forward. Every level up is proof that you're evolving.
+Evolve is a constant reminder that you need to upgrade yourself as a human being. Open it every day. Add tasks that matter. Complete them. Evolve.
 
 ## Features
 
-- **Todo List with Purpose** - Add tasks that actually matter to your personal growth
-- **Level-Up System** - Earn XP for every task you complete; level up as you grow
-- **Confetti Celebrations** - Hit a milestone? Enjoy a burst of confetti and an encouraging message
-- **Daily Progress Tracking** - See how much you've done each day with a visual progress bar
-- **Yearly Overview** - Visualize your entire year of growth at a glance
-- **Motivational Quotes** - Stay inspired with curated quotes that push you forward
-- **Sound Effects** - Satisfying audio feedback for every achievement
-- **Backup & Restore** - Never lose your progress; export and import your data
-- **Categories** - Organize your tasks by area of life: health, learning, career, habits
-- **Dark Theme** - Easy on the eyes, built for daily use
-- **Offline Mode** - Works anywhere, no internet needed
+- **Category-Based Tasks** — Organize goals into Mental, Physical, Social, and Study
+- **Daily Progress** — Visual progress bar tracking how much you've done today
+- **Yearly Overview** — See your entire year of growth at a glance, navigate between years
+- **Level-Up System** — Earn XP for every completed task; level up and trigger confetti
+- **Confetti Celebrations** — Animated confetti bursts when you hit a new level
+- **Motivational Quotes** — A new quote on every splash screen and in-app quote card
+- **Status Badges** — Visual indicators showing your progress on each task
+- **Backup & Restore** — Export and import your data so you never lose progress
+- **Theme Toggle** — Switch between dark and light mode
+- **Sound Effects** — Satisfying audio for completions and achievements
+- **Empty State Messages** — "No tasks in this category" when a category is clean
+- **Offline** — Works completely offline, no internet needed
 
 ## How It Works
 
-1. **Add Tasks** - Think about what you want to improve. Add it as a todo item.
-2. **Complete & Earn** - Check off tasks as you finish them. Earn XP for each one.
-3. **Level Up** - Fill your XP bar and watch your level climb. Hit a new level? Confetti time.
-4. **Track Progress** - Check your daily and yearly stats to see how far you've come.
-5. **Stay Inspired** - Read a motivational quote. Remind yourself why you started.
-6. **Repeat** - Come back tomorrow. Do it again. Evolve.
+1. **Open the app** — See today's motivational quote on the splash screen
+2. **Add a task** — Type what you want to improve, pick a category (Mental, Physical, Social, Study)
+3. **Complete it** — Tap the check circle to mark it done and earn XP
+4. **Level up** — Fill your XP bar and get hit with a confetti celebration
+5. **Track progress** — Check your daily progress bar and switch to year view to see the big picture
+6. **Come back tomorrow** — New quote, new day, new tasks. Keep evolving.
 
 ## Screenshots
 
@@ -58,15 +59,13 @@ Evolve turns the boring act of making to-do lists into an addictive loop of self
 
 ## Architecture
 
-Evolve is built with modern Android development practices:
-
 ```
 com.evolve.todo/
-├── MainActivity.kt          # Main screen with todo list and progress
-├── SplashActivity.kt        # Animated splash screen
-├── ConfettiView.kt          # Custom confetti celebration animation
-├── DataManager.kt           # Data persistence, daily stats & backups
-├── QuoteManager.kt          # Motivational quotes engine
+├── MainActivity.kt          # Main screen: todo list, categories, progress, quotes
+├── SplashActivity.kt        # Animated splash with daily quote and version
+├── ConfettiView.kt          # Custom confetti animation on level-up
+├── DataManager.kt           # JSON persistence, daily/yearly stats, backup/restore
+├── QuoteManager.kt          # Daily motivational quotes engine
 ├── SoundManager.kt          # Sound effects for interactions
 └── TodoItem.kt              # Data model for growth tasks
 ```
@@ -76,12 +75,20 @@ com.evolve.todo/
 | Component | Technology |
 |-----------|-----------|
 | Language | Kotlin |
-| UI | Android View Binding + Material Design 3 |
-| Architecture | Single Activity |
+| UI | View Binding + Material Design 3 |
+| Theme | Material 3 Dark Theme (with light toggle) |
 | Animations | Custom Confetti View |
-| Data Storage | SharedPreferences / JSON |
-| Theme | Material 3 Dark Theme |
+| Data Storage | SharedPreferences + JSON |
 | Min SDK | API 24 (Android 7.0) |
+
+### App Screens
+
+| Screen | Description |
+|--------|-------------|
+| Splash | Logo, daily quote, version info |
+| Main | Category filter, todo list, daily progress bar, year progress, quote card |
+| Celebration Dialog | Confetti animation, level-up message |
+| Year View | Navigate years, see yearly completion stats |
 
 ## Getting Started
 
@@ -116,40 +123,51 @@ Download the latest APK from the [Releases](https://github.com/Tauseef666-ctrl/e
 
 ```
 evolve/
-├── .github/                    # GitHub configuration
-│   ├── ISSUE_TEMPLATE/         # Bug report & feature request templates
-│   └── workflows/              # CI/CD pipelines
-├── app/                        # Android application module
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.md
+│   │   └── feature_request.md
+│   └── workflows/
+│       └── build.yml
+├── app/
+│   ├── build.gradle
+│   ├── proguard-rules.pro
 │   └── src/main/
-│       ├── java/com/evolve/todo/   # Kotlin source code
-│       └── res/                     # Android resources
-│           ├── layout/              # XML layouts
-│           ├── drawable/            # Vector drawables & backgrounds
-│           ├── mipmap-xxxhdpi/      # App icons
-│           ├── values/              # Strings, colors, themes
-│           └── xml/                 # Configuration files
-├── assets/
-│   └── images/                 # App logo and marketing assets
-├── docs/
-│   └── screenshots/            # App screenshots for README
+│       ├── AndroidManifest.xml
+│       ├── java/com/evolve/todo/
+│       │   ├── MainActivity.kt
+│       │   ├── SplashActivity.kt
+│       │   ├── ConfettiView.kt
+│       │   ├── DataManager.kt
+│       │   ├── QuoteManager.kt
+│       │   ├── SoundManager.kt
+│       │   ├── TodoAdapter.kt
+│       │   └── TodoItem.kt
+│       └── res/
+│           ├── layout/          # activity_main, activity_splash, dialog_celebration, item_todo
+│           ├── drawable/        # backgrounds, circles, progress bars
+│           ├── mipmap-xxxhdpi/  # app icons
+│           └── values/          # strings, colors, themes
+├── assets/images/               # logo, logo_round
+├── docs/screenshots/
 ├── .gitignore
-├── build.gradle                # Root build configuration
-├── settings.gradle             # Project settings
-├── gradle.properties           # Gradle properties
-├── CONTRIBUTING.md             # Contribution guidelines
-├── LICENSE                     # MIT License
-└── README.md                   # This file
+├── build.gradle
+├── settings.gradle
+├── gradle.properties
+├── CONTRIBUTING.md
+├── LICENSE
+└── README.md
 ```
 
 ## Roadmap
 
-- [ ] Multiple difficulty tiers for tasks
-- [ ] Custom habit categories and tags
-- [ ] Streak tracking with reminders
+- [ ] Streak tracking with daily reminders
+- [ ] Custom categories and tags
 - [ ] Weekly/monthly growth reports
-- [ ] Share your progress with friends
+- [ ] Share your level and stats
 - [ ] Widget for quick task completion
-- [ ] Wear OS companion for on-the-go check-ins
+- [ ] Wear OS companion
+- [ ] Task difficulty levels
 
 ## Contributing
 
@@ -157,7 +175,7 @@ Contributions are welcome! Please read our [Contributing Guidelines](CONTRIBUTIN
 
 1. Fork the repository
 2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
+3. Commit your changes (`git commit -m 'feat: add amazing feature'`)
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
@@ -165,15 +183,10 @@ Contributions are welcome! Please read our [Contributing Guidelines](CONTRIBUTIN
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## Acknowledgments
-
-- [Material Design 3](https://m3.material.io/) for the beautiful UI components
-- Every person who decided they wanted to be better than yesterday
-
 ---
 
 <div align="center">
 
-**Made with passion for self-improvement**
+**Made with passion for self-evolution**
 
 </div>
