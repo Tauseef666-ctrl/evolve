@@ -166,6 +166,24 @@
             android:orientation="horizontal"/>
     </HorizontalScrollView>
 
+    <!-- Todo Input Row: Input + Difficulty Badge + Add Button -->
+    <EditText
+        android:id="@+id/todoInput"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:background="@drawable/bg_surface"
+        android:hint="@string/todo_hint"
+        android:textColorHint="@color/progress_bg"
+        android:textColor="@color/white"
+        android:paddingHorizontal="16dp"
+        android:inputType="text"
+        android:imeOptions="actionDone"
+        app:layout_constraintTop_toBottomOf="@id/categoryScroll"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/difficultyBadge"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="8dp"/>
+
     <!-- Difficulty Badge (tap to cycle) -->
     <TextView
         android:id="@+id/difficultyBadge"
@@ -179,28 +197,9 @@
         android:textStyle="bold"
         android:paddingHorizontal="8dp"
         android:contentDescription="Difficulty"
-        app:layout_constraintTop_toTopOf="@id/addBtn"
-        app:layout_constraintBottom_toBottomOf="@id/addBtn"
+        app:layout_constraintTop_toTopOf="@id/todoInput"
+        app:layout_constraintBottom_toBottomOf="@id/todoInput"
         app:layout_constraintEnd_toStartOf="@id/addBtn"
-        android:layout_marginEnd="8dp"
-        app:layout_constraintHorizontal_chainStyle="packed"/>
-
-    <!-- Todo Input -->
-    <EditText
-        android:id="@+id/todoInput"
-        android:layout_width="0dp"
-        android:layout_height="56dp"
-        android:background="@drawable/bg_surface"
-        android:hint="@string/todo_hint"
-        android:textColorHint="@color/progress_bg"
-        android:textColor="@color/white"
-        android:paddingHorizontal="16dp"
-        android:inputType="text"
-        android:imeOptions="actionDone"
-        app:layout_constraintTop_toTopOf="@id/categoryScroll"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/difficultyBadge"
-        android:layout_marginTop="12dp"
         android:layout_marginEnd="8dp"/>
 
     <!-- Add Button -->

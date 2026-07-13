@@ -2,51 +2,80 @@ package com.evolve.todo
 
 import android.content.Context
 import android.media.AudioAttributes
-import android.media.SoundPool
+import android.media.AudioFormat
+import android.media.AudioManager
+import android.media.AudioTrack
+import kotlin.math.sin
 
 class SoundManager(context: Context) {
 
-    private val soundPool: SoundPool
-    private var keypressId = 0
-    private var successId = 0
-    private var levelUpId = 0
-    private var initialized = false
+    private var audioTrackSuccess: AudioTrack? = null
+    private var audioTrackLevelUp: AudioTrack? = null
+    private var audioTrackKeypress: AudioTrack? = null
 
     init {
-        val audioAttributes = AudioAttributes.Builder()
-            .setUsage(AudioAttributes.USAGE_GAME)
-            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-            .build()
-
-        soundPool = SoundPool.Builder()
-            .setMaxStreams(4)
-            .setAudioAttributes(audioAttributes)
-            .build()
-
-        soundPool.setOnLoadCompleteListener { _, _, status ->
-            if (status == 0) initialized = true
+        try {
+            audioTrackSuccess = generateTone(880.0, 150, 0.4f)
+            audioTrackLevelUp = generateTone(1320.0, 300, 0.5f)
+            audioTrackKeypress = generateTone(660.0, 80, 0.25f)
+        } catch (_: Exception) {
         }
+    }
+
+    private fun generateTone(freq: Double, durationMs: Int, volume: Float): AudioTrack {
+        val sampleRate = 22050
+        val numSamples = sampleRate * durationMs / 1000
+        val samples = ShortArray(numSamples)
+        for (i in 0 until numSamples) {
+            val t = i.toDouble() / sampleRate
+            val fade = if (i < numSamples / 10) i.toFloat() / (numSamples / 10)
+            else if (i > numSamples * 9 / 10) (numSamples - i).toFloat() / (numSamples / 10)
+            else 1f
+            samples[i] = (sin(2.0 * Math.PI * freq * t) * Short.MAX_VALUE * volume * fade).toInt().toShort()
+        }
+        val bufferSize = AudioTrack.getMinBufferSize(
+            sampleRate,
+            AudioFormat.CHANNEL_OUT_MONO,
+            AudioFormat.ENCODING_PCM_16BIT
+        )
+        val track = AudioTrack.Builder()
+            .setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .build()
+            )
+            .setAudioFormat(
+                AudioFormat.Builder()
+                    .setSampleRate(sampleRate)
+                    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                    .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                    .build()
+            )
+            .setBufferSizeInBytes(maxOf(bufferSize, samples.size * 2))
+            .setTransferMode(AudioTrack.MODE_STATIC)
+            .build()
+        track.write(samples, 0, samples.size)
+        return track
     }
 
     fun playKeypress() {
-        if (initialized && keypressId != 0) {
-            soundPool.play(keypressId, 0.5f, 0.5f, 1, 0, 1f)
-        }
+        try { audioTrackKeypress?.let { it.stop(); it.reloadStaticData(); it.play() } } catch (_: Exception) {}
     }
 
     fun playSuccess() {
-        if (initialized && successId != 0) {
-            soundPool.play(successId, 0.7f, 0.7f, 1, 0, 1f)
-        }
+        try { audioTrackSuccess?.let { it.stop(); it.reloadStaticData(); it.play() } } catch (_: Exception) {}
     }
 
     fun playLevelUp() {
-        if (initialized && levelUpId != 0) {
-            soundPool.play(levelUpId, 0.8f, 0.8f, 1, 0, 1f)
-        }
+        try { audioTrackLevelUp?.let { it.stop(); it.reloadStaticData(); it.play() } } catch (_: Exception) {}
     }
 
     fun release() {
-        soundPool.release()
+        try {
+            audioTrackSuccess?.release()
+            audioTrackLevelUp?.release()
+            audioTrackKeypress?.release()
+        } catch (_: Exception) {}
     }
 }

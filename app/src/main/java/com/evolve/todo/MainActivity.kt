@@ -7,13 +7,13 @@ import android.view.Gravity
 import android.view.inputmethod.EditorInfo
 import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.evolve.todo.databinding.ActivityMainBinding
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
@@ -46,6 +46,7 @@ class MainActivity : AppCompatActivity() {
         dataManager = DataManager(this)
         soundManager = SoundManager(this)
         loadProgress()
+        loadTodos()
         setupCategoryChips()
         setupTodoList()
         setupInput()
@@ -54,6 +55,70 @@ class MainActivity : AppCompatActivity() {
         setupWeeklyStatsButton()
         showQuote()
         updateProgressDisplay()
+    }
+
+    private fun getDefaultTasks(): List<TodoItem> {
+        val now = System.currentTimeMillis()
+        return listOf(
+            TodoItem(text = "Meditate for 10 minutes", category = TodoItem.CATEGORY_MENTAL, difficulty = TodoItem.DIFFICULTY_EASY, createdAt = now),
+            TodoItem(text = "Read 20 pages of a book", category = TodoItem.CATEGORY_MENTAL, difficulty = TodoItem.DIFFICULTY_MEDIUM, createdAt = now),
+            TodoItem(text = "Write in journal", category = TodoItem.CATEGORY_MENTAL, difficulty = TodoItem.DIFFICULTY_EASY, createdAt = now),
+            TodoItem(text = "Go for a 30-minute walk", category = TodoItem.CATEGORY_PHYSICAL, difficulty = TodoItem.DIFFICULTY_MEDIUM, createdAt = now),
+            TodoItem(text = "Do 20 push-ups", category = TodoItem.CATEGORY_PHYSICAL, difficulty = TodoItem.DIFFICULTY_MEDIUM, createdAt = now),
+            TodoItem(text = "Stretch for 15 minutes", category = TodoItem.CATEGORY_PHYSICAL, difficulty = TodoItem.DIFFICULTY_EASY, createdAt = now),
+            TodoItem(text = "Call a friend or family member", category = TodoItem.CATEGORY_SOCIAL, difficulty = TodoItem.DIFFICULTY_EASY, createdAt = now),
+            TodoItem(text = "Give a genuine compliment", category = TodoItem.CATEGORY_SOCIAL, difficulty = TodoItem.DIFFICULTY_EASY, createdAt = now),
+            TodoItem(text = "Listen without interrupting", category = TodoItem.CATEGORY_SOCIAL, difficulty = TodoItem.DIFFICULTY_MEDIUM, createdAt = now),
+            TodoItem(text = "Study for 1 hour without distraction", category = TodoItem.CATEGORY_STUDY, difficulty = TodoItem.DIFFICULTY_HARD, createdAt = now),
+            TodoItem(text = "Review notes from today", category = TodoItem.CATEGORY_STUDY, difficulty = TodoItem.DIFFICULTY_EASY, createdAt = now),
+            TodoItem(text = "Learn something new online", category = TodoItem.CATEGORY_STUDY, difficulty = TodoItem.DIFFICULTY_MEDIUM, createdAt = now)
+        )
+    }
+
+    private fun loadTodos() {
+        val prefs = getSharedPreferences("evolve_todos", MODE_PRIVATE)
+        val saved = prefs.getString("todos_json", null)
+        if (saved != null) {
+            try {
+                val arr = org.json.JSONArray(saved)
+                for (i in 0 until arr.length()) {
+                    val obj = arr.getJSONObject(i)
+                    val cats = mutableMapOf<String, Int>()
+                    allTodos.add(TodoItem(
+                        id = obj.getLong("id"),
+                        text = obj.getString("text"),
+                        category = obj.getString("category"),
+                        difficulty = obj.getInt("difficulty"),
+                        completed = obj.getBoolean("completed"),
+                        createdAt = obj.getLong("createdAt"),
+                        completedAt = obj.getLong("completedAt")
+                    ))
+                }
+            } catch (_: Exception) {
+                allTodos.addAll(getDefaultTasks())
+            }
+        } else {
+            allTodos.addAll(getDefaultTasks())
+        }
+        filterTodos()
+    }
+
+    private fun saveTodos() {
+        val arr = org.json.JSONArray()
+        allTodos.forEach { item ->
+            arr.put(org.json.JSONObject().apply {
+                put("id", item.id)
+                put("text", item.text)
+                put("category", item.category)
+                put("difficulty", item.difficulty)
+                put("completed", item.completed)
+                put("createdAt", item.createdAt)
+                put("completedAt", item.completedAt)
+            })
+        }
+        getSharedPreferences("evolve_todos", MODE_PRIVATE).edit()
+            .putString("todos_json", arr.toString())
+            .apply()
     }
 
     private fun setupCategoryChips() {
@@ -101,7 +166,6 @@ class MainActivity : AppCompatActivity() {
                 totalTasksCompleted++
                 todayTasksCompleted++
 
-                val today = dateFormat.format(Date())
                 var data = dataManager.load()
                 data = dataManager.updateStreak(data)
                 data = dataManager.recordCompletion(data, xpEarned, item.category, level)
@@ -119,6 +183,7 @@ class MainActivity : AppCompatActivity() {
 
                 addXP(xpEarned)
                 saveProgress()
+                saveTodos()
                 filterTodos()
                 soundManager.playSuccess()
             },
@@ -126,6 +191,7 @@ class MainActivity : AppCompatActivity() {
                 if (adapterPosition in displayedTodos.indices) {
                     val item = displayedTodos[adapterPosition]
                     allTodos.remove(item)
+                    saveTodos()
                     filterTodos()
                 }
             }
@@ -155,8 +221,10 @@ class MainActivity : AppCompatActivity() {
             )
             allTodos.add(0, item)
             binding.todoInput.text.clear()
+            saveTodos()
             filterTodos()
             binding.todoList.scrollToPosition(0)
+            soundManager.playKeypress()
         }
     }
 
@@ -261,6 +329,12 @@ class MainActivity : AppCompatActivity() {
         binding.levelText.text = "Level $level  \u2022  $xp / $xpNeeded XP"
         binding.tasksDoneToday.text = getString(R.string.tasks_done_today, todayTasksCompleted)
         binding.streakText.text = "$streak day${if (streak != 1) "s" else ""}"
+
+        val cal = Calendar.getInstance()
+        val dayOfYear = cal.get(Calendar.DAY_OF_YEAR)
+        val totalDays = if (cal.isLeapYear) 366 else 365
+        val yearPercent = (dayOfYear * 100) / totalDays
+        binding.yearProgressText.text = "Year Progress  \u2022  $dayOfYear / $totalDays days ($yearPercent%)"
     }
 
     private fun shareStats() {
