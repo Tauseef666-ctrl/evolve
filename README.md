@@ -43,20 +43,19 @@ Evolve is a constant reminder that you need to upgrade yourself as a human being
 ### Experience
 - **Confetti Celebrations** — Animated confetti bursts when you hit a new level
 - **Motivational Quotes** — A new quote on every splash screen and in-app quote card
-- **Sound Effects** — Satisfying audio for completions and achievements
-- **Backup & Restore** — Export and import your data so you never lose progress
+- **Sound Effects** — Satisfying audio for completions and level-ups
 - **Offline** — Works completely offline, no internet needed
 
 ## How It Works
 
-1. **Open the app** — See today's motivational quote on the splash screen
+1. **Open the app** — Animated splash with logo and app name
 2. **Pick a category** — Choose from Mental, Physical, Social, or Study
 3. **Set difficulty** — Tap E/M/H to set Easy, Medium, or Hard (more XP for harder tasks)
 4. **Add a task** — Type what you want to improve
 5. **Complete it** — Tap the check circle to mark it done and earn XP
 6. **Level up** — Fill your XP bar and get hit with a confetti celebration
 7. **Check reports** — Tap "Weekly Report" to see your growth stats
-8. **Come back tomorrow** — Keep your streak alive. New quote, new day, new tasks.
+8. **Come back tomorrow** — Keep your streak alive. New day, new tasks, new quote.
 
 ## Screenshots
 
@@ -89,14 +88,13 @@ com.evolve.todo/
 | Theme | Material 3 Dark Theme |
 | Animations | Custom Confetti View |
 | Data Storage | SharedPreferences + JSON |
-| Reports | Weekly & monthly stats engine |
 | Min SDK | API 24 (Android 7.0) |
 
 ### App Screens
 
 | Screen | Description |
 |--------|-------------|
-| Splash | Logo, daily motivational quote, version info |
+| Splash | Logo animation and app title |
 | Main | Category filter chips, difficulty picker, todo list, progress bar, streak badge, quote card |
 | Difficulty Dialog | Select Easy/Medium/Hard with XP preview |
 | Celebration Dialog | Confetti animation, level-up message, share button |

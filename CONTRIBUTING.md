@@ -1,12 +1,12 @@
 # Contributing to Evolve
 
-Thank you for considering contributing to Evolve! Every contribution helps make this typing game better for everyone.
+Thank you for considering contributing to Evolve! Every contribution helps make this self-improvement todo app better for everyone.
 
 ## How to Contribute
 
 ### Reporting Bugs
 
-- Check the [Issues](https://github.com/yourusername/evolve/issues) page to see if the bug has already been reported
+- Check the [Issues](https://github.com/Tauseef666-ctrl/evolve/issues) page to see if the bug has already been reported
 - If not, open a new issue using the **Bug Report** template
 - Include as much detail as possible: device info, steps to reproduce, screenshots
 
@@ -20,7 +20,7 @@ Thank you for considering contributing to Evolve! Every contribution helps make 
 1. **Fork** the repository
 2. **Clone** your fork
    ```bash
-   git clone https://github.com/your-username/evolve.git
+   git clone https://github.com/Tauseef666-ctrl/evolve.git
    ```
 3. **Create a branch** for your feature
    ```bash
