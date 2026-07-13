@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="surface">#FF1A1A2E</color>
+    <color name="surface_variant">#FF16213E</color>
+    <color name="primary">#FF4ECDC4</color>
+    <color name="primary_variant">#FF45B7D1</color>
+    <color name="secondary">#FFFF6B6B</color>
+    <color name="secondary_variant">#FFFFA07A</color>
+    <color name="accent">#FF96CEB4</color>
+    <color name="celebration">#FFFFEAA7</color>
+    <color name="progress_bg">#FF2D2D44</color>
+    <color name="progress_fill">#FF4ECDC4</color>
+</resources>

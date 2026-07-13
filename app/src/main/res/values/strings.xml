@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Evolve</string>
+    <string name="todo_hint">Type something to evolve…</string>
+    <string name="celebration_title">Level Up!</string>
+    <string name="celebration_message">You just leveled up. Keep going!</string>
+    <string name="daily_progress">Daily Progress</string>
+    <string name="year_progress">Year Progress</string>
+</resources>
