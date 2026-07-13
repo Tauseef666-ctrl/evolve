@@ -332,7 +332,8 @@ class MainActivity : AppCompatActivity() {
 
         val cal = Calendar.getInstance()
         val dayOfYear = cal.get(Calendar.DAY_OF_YEAR)
-        val totalDays = if (cal.isLeapYear) 366 else 365
+        val year = cal.get(Calendar.YEAR)
+        val totalDays = if (year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)) 366 else 365
         val yearPercent = (dayOfYear * 100) / totalDays
         binding.yearProgressText.text = "Year Progress  \u2022  $dayOfYear / $totalDays days ($yearPercent%)"
     }
