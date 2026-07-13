@@ -23,7 +23,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var todoAdapter: TodoAdapter
     private lateinit var dataManager: DataManager
 
-    private val todoList = mutableListOf<TodoItem>()
+    private val allTodos = mutableListOf<TodoItem>()
+    private val displayedTodos = mutableListOf<TodoItem>()
     private var filteredCategory = TodoItem.CATEGORY_ALL
     private var selectedDifficulty = TodoItem.DIFFICULTY_MEDIUM
     private var level = 1
@@ -32,7 +33,10 @@ class MainActivity : AppCompatActivity() {
     private var longestStreak = 0
     private var totalTasksCompleted = 0
     private var todayTasksCompleted = 0
+    private var lastActiveDate = ""
+    private lateinit var soundManager: SoundManager
     private val quoteManager = QuoteManager()
+    private val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,6 +44,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         dataManager = DataManager(this)
+        soundManager = SoundManager(this)
         loadProgress()
         setupCategoryChips()
         setupTodoList()
@@ -85,33 +90,44 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupTodoList() {
-        todoAdapter = TodoAdapter(todoList,
-            onComplete = { item, position ->
-                todoList.removeAt(position)
-                todoAdapter.notifyItemRemoved(position)
+        todoAdapter = TodoAdapter(displayedTodos,
+            onComplete = { item, adapterPosition ->
+                val listIndex = allTodos.indexOf(item)
+                if (listIndex != -1) {
+                    allTodos.removeAt(listIndex)
+                }
+
                 val xpEarned = TodoItem.xpForDifficulty(item.difficulty)
                 totalTasksCompleted++
                 todayTasksCompleted++
 
-                var data = DataManager.SavedData(
-                    level, xp, totalTasksCompleted, streak, longestStreak,
-                    SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date()),
-                    dataManager.load().dayStats
-                )
+                val today = dateFormat.format(Date())
+                var data = dataManager.load()
                 data = dataManager.updateStreak(data)
-                data = dataManager.recordCompletion(data, xpEarned, item.category)
+                data = dataManager.recordCompletion(data, xpEarned, item.category, level)
+                data = data.copy(
+                    level = level,
+                    xp = xp,
+                    totalTasksCompleted = totalTasksCompleted,
+                    streak = data.streak,
+                    longestStreak = data.longestStreak
+                )
+                dataManager.save(data)
                 streak = data.streak
                 longestStreak = data.longestStreak
+                lastActiveDate = data.lastActiveDate
 
                 addXP(xpEarned)
-                saveProgress(data)
-                updateProgressDisplay()
+                saveProgress()
                 filterTodos()
+                soundManager.playSuccess()
             },
-            onDelete = { position ->
-                todoList.removeAt(position)
-                todoAdapter.notifyItemRemoved(position)
-                filterTodos()
+            onDelete = { adapterPosition ->
+                if (adapterPosition in displayedTodos.indices) {
+                    val item = displayedTodos[adapterPosition]
+                    allTodos.remove(item)
+                    filterTodos()
+                }
             }
         )
         binding.todoList.layoutManager = LinearLayoutManager(this)
@@ -137,11 +153,10 @@ class MainActivity : AppCompatActivity() {
                 category = filteredCategory,
                 difficulty = selectedDifficulty
             )
-            todoList.add(0, item)
-            todoAdapter.notifyItemInserted(0)
+            allTodos.add(0, item)
             binding.todoInput.text.clear()
-            binding.todoList.scrollToPosition(0)
             filterTodos()
+            binding.todoList.scrollToPosition(0)
         }
     }
 
@@ -201,7 +216,22 @@ class MainActivity : AppCompatActivity() {
     private fun showQuote() {
         val quote = quoteManager.getQuoteOfTheDay()
         binding.quoteText.text = "\"${quote.text}\""
-        binding.quoteAuthor.text = "— ${quote.author}"
+        binding.quoteAuthor.text = "\u2014 ${quote.author}"
+    }
+
+    private fun filterTodos() {
+        displayedTodos.clear()
+        if (filteredCategory == TodoItem.CATEGORY_ALL) {
+            displayedTodos.addAll(allTodos)
+        } else {
+            displayedTodos.addAll(allTodos.filter { it.category == filteredCategory })
+        }
+        todoAdapter.notifyDataSetChanged()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        soundManager.release()
     }
 
     private fun addXP(amount: Int) {
@@ -210,34 +240,27 @@ class MainActivity : AppCompatActivity() {
         if (xp >= xpNeeded) {
             xp -= xpNeeded
             level++
+            soundManager.playLevelUp()
             showCelebration()
         }
+        updateProgressDisplay()
     }
 
     private fun updateProgressDisplay() {
         val xpNeeded = level * 50
-        val progress = if (xpNeeded > 0) (xp.toFloat() / xpNeeded) else 0f
-        val percent = (progress * 100).toInt().coerceIn(0, 100)
+        val progress = if (xpNeeded > 0) xp.toFloat() / xpNeeded else 0f
 
         binding.progressBar.post {
             val parentWidth = binding.progressTrack.width
-            binding.progressBar.layoutParams.width = (parentWidth * progress).toInt().coerceAtLeast(8)
-            binding.progressBar.requestLayout()
+            if (parentWidth > 0) {
+                binding.progressBar.layoutParams.width = (parentWidth * progress).toInt().coerceAtLeast(8)
+                binding.progressBar.requestLayout()
+            }
         }
 
         binding.levelText.text = "Level $level  \u2022  $xp / $xpNeeded XP"
-        binding.yearProgressText.text = "Year Progress"
         binding.tasksDoneToday.text = getString(R.string.tasks_done_today, todayTasksCompleted)
-        binding.streakText.text = "$streak days"
-    }
-
-    private fun filterTodos() {
-        val filtered = if (filteredCategory == TodoItem.CATEGORY_ALL) {
-            todoList.toList()
-        } else {
-            todoList.filter { it.category == filteredCategory }
-        }
-        todoAdapter.notifyDataSetChanged()
+        binding.streakText.text = "$streak day${if (streak != 1) "s" else ""}"
     }
 
     private fun shareStats() {
@@ -273,8 +296,12 @@ class MainActivity : AppCompatActivity() {
 
         dialog.show()
 
-        val confettiView = dialogView.findViewById<com.evolve.todo.ConfettiView>(R.id.confettiView)
+        val confettiView = dialogView.findViewById<ConfettiView>(R.id.confettiView)
         confettiView?.startConfetti()
+
+        dialog.setOnDismissListener {
+            confettiView?.stopConfetti()
+        }
     }
 
     private fun showStatsDialog(isWeekly: Boolean) {
@@ -290,7 +317,7 @@ class MainActivity : AppCompatActivity() {
             dialogView.findViewById<TextView>(R.id.statsPeriod).text = "${report.weekStart} \u2014 ${report.weekEnd}"
             dialogView.findViewById<TextView>(R.id.statsTotalTasks).text = "${report.totalTasks}"
             dialogView.findViewById<TextView>(R.id.statsTotalXp).text = "${report.totalXp} XP"
-            dialogView.findViewById<TextView>(R.id.statsAvg).text = String.format("%.1f", report.avgTasksPerDay)
+            dialogView.findViewById<TextView>(R.id.statsAvg).text = String.format(Locale.US, "%.1f", report.avgTasksPerDay)
             dialogView.findViewById<TextView>(R.id.statsBestDay).text = "${report.bestDay} (${report.bestDayCount})"
             populateCategoryBreakdown(dialogView.findViewById(R.id.statsCategoryList), report.categoryBreakdown)
         } else {
@@ -299,7 +326,7 @@ class MainActivity : AppCompatActivity() {
             dialogView.findViewById<TextView>(R.id.statsPeriod).text = report.month
             dialogView.findViewById<TextView>(R.id.statsTotalTasks).text = "${report.totalTasks}"
             dialogView.findViewById<TextView>(R.id.statsTotalXp).text = "${report.totalXp} XP"
-            dialogView.findViewById<TextView>(R.id.statsAvg).text = String.format("%.1f", report.avgTasksPerDay)
+            dialogView.findViewById<TextView>(R.id.statsAvg).text = String.format(Locale.US, "%.1f", report.avgTasksPerDay)
             dialogView.findViewById<TextView>(R.id.statsBestDay).text = "${report.bestWeekStart} (${report.bestWeekCount})"
             populateCategoryBreakdown(dialogView.findViewById(R.id.statsCategoryList), report.categoryBreakdown)
         }
@@ -334,7 +361,7 @@ class MainActivity : AppCompatActivity() {
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             }
             val countTv = TextView(this).apply {
-                text = "$count tasks"
+                text = "$count task${if (count != 1) "s" else ""}"
                 setTextColor(ContextCompat.getColor(context, R.color.primary))
                 textSize = 13f
                 typeface = Typeface.DEFAULT_BOLD
@@ -352,15 +379,22 @@ class MainActivity : AppCompatActivity() {
         streak = prefs.getInt("streak", 0)
         longestStreak = prefs.getInt("longestStreak", 0)
         totalTasksCompleted = prefs.getInt("totalTasksCompleted", 0)
-        todayTasksCompleted = prefs.getInt("todayTasksCompleted", 0)
-        val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
-        val lastDate = prefs.getString("lastActiveDate", "") ?: ""
-        if (lastDate != today) {
-            todayTasksCompleted = 0
+        lastActiveDate = prefs.getString("lastActiveDate", "") ?: ""
+
+        val today = dateFormat.format(Date())
+        todayTasksCompleted = if (lastActiveDate == today) {
+            prefs.getInt("todayTasksCompleted", 0)
+        } else {
+            0
+        }
+
+        val savedData = dataManager.load()
+        savedData.dayStats.find { it.date == today }?.let {
+            todayTasksCompleted = it.tasksCompleted
         }
     }
 
-    private fun saveProgress(data: DataManager.SavedData) {
+    private fun saveProgress() {
         getSharedPreferences("evolve_data", MODE_PRIVATE).edit()
             .putInt("level", level)
             .putInt("xp", xp)
@@ -368,7 +402,7 @@ class MainActivity : AppCompatActivity() {
             .putInt("longestStreak", longestStreak)
             .putInt("totalTasksCompleted", totalTasksCompleted)
             .putInt("todayTasksCompleted", todayTasksCompleted)
-            .putString("lastActiveDate", data.lastActiveDate)
+            .putString("lastActiveDate", lastActiveDate)
             .apply()
     }
 }

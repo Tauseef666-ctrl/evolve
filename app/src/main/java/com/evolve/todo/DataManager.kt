@@ -80,7 +80,7 @@ class DataManager(private val context: Context) {
     }
 
     fun load(): SavedData {
-        if (!dataFile.exists()) return SavedData(1, 0, 0, 0, 0, "", emptyList())
+        if (!dataFile.exists()) return defaultData()
         return try {
             val json = JSONObject(dataFile.readText())
             val statsArray = json.getJSONArray("dayStats")
@@ -107,9 +107,11 @@ class DataManager(private val context: Context) {
                 stats
             )
         } catch (e: Exception) {
-            SavedData(1, 0, 0, 0, 0, "", emptyList())
+            defaultData()
         }
     }
+
+    private fun defaultData() = SavedData(1, 0, 0, 0, 0, "", emptyList())
 
     fun updateStreak(data: SavedData): SavedData {
         val today = dateFormat.format(Date())
@@ -128,7 +130,7 @@ class DataManager(private val context: Context) {
         return data.copy(streak = newStreak, longestStreak = newLongest, lastActiveDate = today)
     }
 
-    fun recordCompletion(data: SavedData, xpEarned: Int, category: String): SavedData {
+    fun recordCompletion(data: SavedData, xpEarned: Int, category: String, currentLevel: Int): SavedData {
         val today = dateFormat.format(Date())
         val todayStats = data.dayStats.find { it.date == today }
 
@@ -140,12 +142,12 @@ class DataManager(private val context: Context) {
                 if (it.date == today) it.copy(
                     tasksCompleted = it.tasksCompleted + 1,
                     xpEarned = it.xpEarned + xpEarned,
-                    level = data.level,
+                    level = currentLevel,
                     categories = newCats
                 ) else it
             }
         } else {
-            data.dayStats + DayStats(today, 1, xpEarned, data.level, newCats)
+            data.dayStats + DayStats(today, 1, xpEarned, currentLevel, newCats)
         }
 
         return data.copy(
@@ -161,10 +163,15 @@ class DataManager(private val context: Context) {
         cal.add(Calendar.DAY_OF_WEEK, 6)
         val weekEnd = dateFormat.format(cal.time)
 
-        val weekStats = data.dayStats.filter { it.date in weekStart..weekEnd }
+        val today = dateFormat.format(Date())
+        val effectiveEnd = if (weekEnd > today) today else weekEnd
+
+        val weekStats = data.dayStats.filter { it.date in weekStart..effectiveEnd }
         val totalTasks = weekStats.sumOf { it.tasksCompleted }
         val totalXp = weekStats.sumOf { it.xpEarned }
-        val avgTasks = if (weekStats.isNotEmpty()) totalTasks.toFloat() / 7f else 0f
+
+        val daysPassed = weekStats.size.coerceAtLeast(1)
+        val avgTasks = totalTasks.toFloat() / daysPassed
 
         val bestDayStat = weekStats.maxByOrNull { it.tasksCompleted }
         val categoryBreakdown = mutableMapOf<String, Int>()
@@ -175,7 +182,7 @@ class DataManager(private val context: Context) {
         }
 
         return WeekReport(
-            weekStart, weekEnd, totalTasks, totalXp, avgTasks,
+            weekStart, effectiveEnd, totalTasks, totalXp, avgTasks,
             bestDayStat?.date ?: "N/A", bestDayStat?.tasksCompleted ?: 0,
             categoryBreakdown
         )
@@ -189,8 +196,7 @@ class DataManager(private val context: Context) {
         val daysInMonth = monthStats.size.coerceAtLeast(1)
         val avgTasks = totalTasks.toFloat() / daysInMonth
 
-        val bestWeekStats = data.dayStats
-            .filter { it.date.startsWith(month) }
+        val bestWeekStats = monthStats
             .groupBy { stat ->
                 val c = Calendar.getInstance()
                 c.time = dateFormat.parse(stat.date) ?: Date()
@@ -213,16 +219,22 @@ class DataManager(private val context: Context) {
         )
     }
 
-    fun createBackup(): File {
+    fun createBackup(): File? {
+        if (!dataFile.exists()) return null
         val backupDir = File(context.filesDir, "backups")
         if (!backupDir.exists()) backupDir.mkdirs()
         val backupFile = File(backupDir, "evolve-backup-${System.currentTimeMillis()}.json")
-        dataFile.copyTo(backupFile, overwrite = true)
-        return backupFile
+        return try {
+            dataFile.copyTo(backupFile, overwrite = true)
+            backupFile
+        } catch (e: Exception) {
+            null
+        }
     }
 
     fun restoreBackup(backupFile: File): Boolean {
         return try {
+            if (!backupFile.exists()) return false
             backupFile.copyTo(dataFile, overwrite = true)
             true
         } catch (e: Exception) {

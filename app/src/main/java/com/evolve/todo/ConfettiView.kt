@@ -63,6 +63,11 @@ class ConfettiView @JvmOverloads constructor(
         invalidate()
     }
 
+    fun stopConfetti() {
+        confettiPieces.clear()
+        invalidate()
+    }
+
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         val iterator = confettiPieces.iterator()

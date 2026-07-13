@@ -4,7 +4,6 @@ import android.graphics.Paint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.evolve.todo.databinding.ItemTodoBinding
@@ -31,7 +30,6 @@ class TodoAdapter(
 
         holder.binding.todoText.text = item.text
 
-        // Category emoji
         if (item.category != TodoItem.CATEGORY_ALL) {
             holder.binding.todoCategory.visibility = View.VISIBLE
             holder.binding.todoCategory.text = "${TodoItem.categoryEmoji(item.category)} ${item.category}"
@@ -39,20 +37,19 @@ class TodoAdapter(
             holder.binding.todoCategory.visibility = View.GONE
         }
 
-        // Difficulty badge
         holder.binding.todoDifficulty.visibility = View.VISIBLE
         when (item.difficulty) {
             TodoItem.DIFFICULTY_EASY -> {
                 holder.binding.todoDifficulty.text = "+${TodoItem.xpForDifficulty(item.difficulty)} XP"
-                holder.binding.todoDifficulty.setTextColor(ContextCompat.getColor(ctx, R.color.category_study))
+                holder.binding.todoDifficulty.setTextColor(ContextCompat.getColor(ctx, R.color.diff_easy))
             }
             TodoItem.DIFFICULTY_MEDIUM -> {
                 holder.binding.todoDifficulty.text = "+${TodoItem.xpForDifficulty(item.difficulty)} XP"
-                holder.binding.todoDifficulty.setTextColor(ContextCompat.getColor(ctx, R.color.primary))
+                holder.binding.todoDifficulty.setTextColor(ContextCompat.getColor(ctx, R.color.diff_medium))
             }
             TodoItem.DIFFICULTY_HARD -> {
                 holder.binding.todoDifficulty.text = "+${TodoItem.xpForDifficulty(item.difficulty)} XP"
-                holder.binding.todoDifficulty.setTextColor(ContextCompat.getColor(ctx, R.color.secondary))
+                holder.binding.todoDifficulty.setTextColor(ContextCompat.getColor(ctx, R.color.diff_hard))
             }
         }
 
@@ -69,16 +66,22 @@ class TodoAdapter(
         }
 
         holder.binding.todoCheckCircle.setOnClickListener {
-            item.completed = !item.completed
-            item.completedAt = if (item.completed) System.currentTimeMillis() else 0L
-            notifyItemChanged(position)
-            if (item.completed) {
-                onComplete(item, position)
+            val pos = holder.bindingAdapterPosition
+            if (pos != RecyclerView.NO_POSITION) {
+                item.completed = !item.completed
+                item.completedAt = if (item.completed) System.currentTimeMillis() else 0L
+                notifyItemChanged(pos)
+                if (item.completed) {
+                    onComplete(item, pos)
+                }
             }
         }
 
         holder.binding.todoDelete.setOnClickListener {
-            onDelete(holder.adapterPosition)
+            val pos = holder.bindingAdapterPosition
+            if (pos != RecyclerView.NO_POSITION) {
+                onDelete(pos)
+            }
         }
     }
 

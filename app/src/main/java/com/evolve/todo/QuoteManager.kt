@@ -36,7 +36,6 @@ class QuoteManager {
         Quote("What we think, we become.", "Buddha"),
         Quote("Either you run the day, or the day runs you.", "Jim Rohn"),
         Quote("Don't count the days, make the days count.", "Muhammad Ali"),
-        Quote("The only way to do great work is to love what you do.", "Steve Jobs"),
         Quote("In the middle of difficulty lies opportunity.", "Albert Einstein"),
         Quote("Start where you are. Use what you have. Do what you can.", "Arthur Ashe"),
         Quote("Progress, not perfection.", "Unknown"),
