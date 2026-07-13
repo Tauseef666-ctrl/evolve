@@ -4,10 +4,10 @@
 
 # Evolve
 
-### Level Up Your Typing. Level Up Your Life.
+### Your Daily Reminder to Level Up as a Human.
 
-A gamified typing game that transforms practice into an addictive adventure.
-Track your progress, earn achievements, and evolve your skills day by day.
+A self-improvement todo app that gamifies personal growth.
+Set goals, complete tasks, earn XP, level up, and evolve into the best version of yourself — one day at a time.
 
 [![Android](https://img.shields.io/badge/Platform-Android-green?style=flat-square&logo=android)](https://developer.android.com)
 [![Kotlin](https://img.shields.io/badge/Language-Kotlin-purple?style=flat-square&logo=kotlin)](https://kotlinlang.org)
@@ -19,23 +19,34 @@ Track your progress, earn achievements, and evolve your skills day by day.
 
 ## About
 
-**Evolve** is a typing game designed to help you improve your typing speed and accuracy while having fun. It combines structured typing practice with gamification elements like levels, progress tracking, celebrations, and motivational quotes to keep you engaged and motivated.
+**Evolve** is a gamified todo list app designed to push you toward constant self-improvement. It's not just a checklist — it's a system that reminds you daily that you need to upgrade yourself as a human being.
 
-Whether you're a beginner learning to type or an experienced typist looking to sharpen your skills, Evolve provides a rewarding experience that makes practice feel like play.
+Add the tasks that matter to your growth — read more, exercise, learn a skill, meditate, drink water, anything that makes you better. Complete them, earn XP, watch your level rise, and get celebrated with confetti when you hit milestones. Over time, you'll see your progress tracked daily and across the entire year.
+
+Evolve turns the boring act of making to-do lists into an addictive loop of self-improvement. Every task completed is a step forward. Every level up is proof that you're evolving.
 
 ## Features
 
-- **Typing Practice** - Practice typing with real-time feedback on speed and accuracy
-- **Progress Tracking** - Monitor your daily and yearly progress with visual charts
-- **Level-Up System** - Earn experience and level up as you improve
-- **Celebrations** - Enjoy confetti animations and encouraging messages when you hit milestones
-- **Daily Stats** - Track your daily typing performance and streaks
-- **Yearly Overview** - Visualize your progress over the entire year
-- **Motivational Quotes** - Stay inspired with curated quotes during your practice
-- **Sound Effects** - Immersive audio feedback for keystrokes and achievements
-- **Backup & Restore** - Never lose your progress with built-in backup support
-- **Categories** - Organize your practice sessions by category
-- **Offline Mode** - Practice anywhere, no internet required
+- **Todo List with Purpose** - Add tasks that actually matter to your personal growth
+- **Level-Up System** - Earn XP for every task you complete; level up as you grow
+- **Confetti Celebrations** - Hit a milestone? Enjoy a burst of confetti and an encouraging message
+- **Daily Progress Tracking** - See how much you've done each day with a visual progress bar
+- **Yearly Overview** - Visualize your entire year of growth at a glance
+- **Motivational Quotes** - Stay inspired with curated quotes that push you forward
+- **Sound Effects** - Satisfying audio feedback for every achievement
+- **Backup & Restore** - Never lose your progress; export and import your data
+- **Categories** - Organize your tasks by area of life: health, learning, career, habits
+- **Dark Theme** - Easy on the eyes, built for daily use
+- **Offline Mode** - Works anywhere, no internet needed
+
+## How It Works
+
+1. **Add Tasks** - Think about what you want to improve. Add it as a todo item.
+2. **Complete & Earn** - Check off tasks as you finish them. Earn XP for each one.
+3. **Level Up** - Fill your XP bar and watch your level climb. Hit a new level? Confetti time.
+4. **Track Progress** - Check your daily and yearly stats to see how far you've come.
+5. **Stay Inspired** - Read a motivational quote. Remind yourself why you started.
+6. **Repeat** - Come back tomorrow. Do it again. Evolve.
 
 ## Screenshots
 
@@ -51,13 +62,13 @@ Evolve is built with modern Android development practices:
 
 ```
 com.evolve.todo/
-├── MainActivity.kt          # Main game screen with typing interface
+├── MainActivity.kt          # Main screen with todo list and progress
 ├── SplashActivity.kt        # Animated splash screen
 ├── ConfettiView.kt          # Custom confetti celebration animation
-├── DataManager.kt           # Data persistence and daily/yearly stats
-├── QuoteManager.kt          # Motivational quotes management
-├── SoundManager.kt          # Sound effects handling
-└── TodoItem.kt              # Data model for practice items
+├── DataManager.kt           # Data persistence, daily stats & backups
+├── QuoteManager.kt          # Motivational quotes engine
+├── SoundManager.kt          # Sound effects for interactions
+└── TodoItem.kt              # Data model for growth tasks
 ```
 
 ### Tech Stack
@@ -84,7 +95,7 @@ com.evolve.todo/
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/evolve.git
+   git clone https://github.com/Tauseef666-ctrl/evolve.git
    cd evolve
    ```
 
@@ -99,16 +110,7 @@ com.evolve.todo/
 
 ### Download
 
-Download the latest APK from the [Releases](https://github.com/yourusername/evolve/releases) page.
-
-## How to Play
-
-1. **Start** - Launch the app and wait for the splash screen
-2. **Type** - Characters appear on screen; type them as quickly and accurately as possible
-3. **Progress** - Your WPM (words per minute) and accuracy are tracked in real-time
-4. **Level Up** - Earn XP for each practice session and watch your level grow
-5. **Celebrate** - Hit milestones and enjoy confetti celebrations
-6. **Track** - Check your daily and yearly stats to see how far you've come
+Download the latest APK from the [Releases](https://github.com/Tauseef666-ctrl/evolve/releases) page.
 
 ## Project Structure
 
@@ -130,13 +132,10 @@ evolve/
 │   └── images/                 # App logo and marketing assets
 ├── docs/
 │   └── screenshots/            # App screenshots for README
-├── gradle/wrapper/             # Gradle wrapper files
 ├── .gitignore
 ├── build.gradle                # Root build configuration
 ├── settings.gradle             # Project settings
 ├── gradle.properties           # Gradle properties
-├── gradlew                     # Gradle wrapper script
-├── gradlew.bat                 # Gradle wrapper script (Windows)
 ├── CONTRIBUTING.md             # Contribution guidelines
 ├── LICENSE                     # MIT License
 └── README.md                   # This file
@@ -144,13 +143,13 @@ evolve/
 
 ## Roadmap
 
-- [ ] Multiple difficulty levels
-- [ ] Custom word lists and themes
-- [ ] Multiplayer mode
-- [ ] Global leaderboards
-- [ ] Typing tests with certificates
-- [ ] Widget for quick practice
-- [ ] Wear OS companion app
+- [ ] Multiple difficulty tiers for tasks
+- [ ] Custom habit categories and tags
+- [ ] Streak tracking with reminders
+- [ ] Weekly/monthly growth reports
+- [ ] Share your progress with friends
+- [ ] Widget for quick task completion
+- [ ] Wear OS companion for on-the-go check-ins
 
 ## Contributing
 
@@ -169,13 +168,12 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## Acknowledgments
 
 - [Material Design 3](https://m3.material.io/) for the beautiful UI components
-- [Kotlin Coroutines](https://kotlinlang.org/docs/coroutines-guide.html) for async operations
-- All the typists who inspired this project
+- Every person who decided they wanted to be better than yesterday
 
 ---
 
 <div align="center">
 
-**Made with passion for better typing**
+**Made with passion for self-improvement**
 
 </div>
